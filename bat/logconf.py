@@ -3,6 +3,8 @@ import logging
 
 logging_config = dict(
     version=1,
+    # bat.cli imports batconf before configuring logging.
+    disable_existing_loggers=False,
     formatters={
         'f': {'format':
               '%(asctime)s %(name)-12s %(levelname)-8s %(message)s'},

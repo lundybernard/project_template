@@ -4,16 +4,24 @@ example python microservice project
 [![Build Status](https://travis-ci.org/lundybernard/project_template.svg?branch=master)](https://travis-ci.org/lundybernard/project_template)
 
 ## Installation
-install in developer mode from source
+Use Python 3.10 or newer. Install the template and its dependencies from the project root.
 
 ```
-python setup.py develop
+python -m pip install -e .
 ```
 
-### Install latest batconf from github branch
+### Configuration
+
+The template uses batconf 0.4.x. Copy `example.config.yaml` to `config.yaml`
+or pass a different file with `--conf`. The YAML key `batconf.default_env`
+selects the environment unless you override it with `--env`.
+
+Each environment contains a `bat` section. For a field such as
+`bat.server.port`, an explicit CLI value takes precedence over
+`BAT_SERVER_PORT`, then the YAML value, then the dataclass default.
 
 ```
-pip install git+ssh://git@github.com/lundybernard/batconf.git@main
+bat --conf example.config.yaml --env example hello
 ```
 
 ## Run Functional tests

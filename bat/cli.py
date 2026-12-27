@@ -13,16 +13,17 @@ from bat.lib import hello_world
 
 dictConfig(logging_config)
 log = logging.getLogger('root')
+PROGRAM = 'bat'
 
 
 def BATCLI(ARGS=None):
     p = argparser()
     # Execute
     # get only the first command in args
-    args = p.parse_args(ARGS, NestedNameSpace())
+    args = p.parse_args(ARGS)
     conf = get_config(
         cli_args=args,
-        config_file=args.config_file,
+        config_file_name=args.config_file,
         config_env=args.config_env,
     )
     Commands.set_log_level(args)
@@ -37,21 +38,11 @@ def BATCLI(ARGS=None):
     exit(0)
 
 
-class NestedNameSpace(argparse.Namespace):
-    def __setattr__(self, name, value):
-        if '.' in name:
-            group, name = name.split('.', 1)
-            ns = getattr(self, group, NestedNameSpace())
-            setattr(ns, name, value)
-            self.__dict__[group] = ns
-        else:
-            self.__dict__[name] = value
-
-
 def argparser():
     p = argparse.ArgumentParser(
+        prog=PROGRAM,
         description='Utility for executing various bat tasks',
-        usage='bat [<args>] <command>',
+        usage='%(prog)s [<args>] <command>',
     )
     p.set_defaults(func=get_help(p))
 
@@ -88,7 +79,7 @@ def argparser():
         dest='command',
         title='commands',
         description='for additonal details on each command use: '
-                    '"bat {command name} --help"',
+                    '"%(prog)s {command name} --help"',
     )
     # hello args
     hello = commands.add_parser(
@@ -180,7 +171,7 @@ class Commands:
         import os
         import signal
         from time import sleep
-        a = subprocess.Popen(['bat', 'start'])
+        a = subprocess.Popen([PROGRAM, 'server', 'start'])
         sleep(0.5)
         Commands.test(conf)
 

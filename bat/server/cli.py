@@ -10,17 +10,15 @@ def server_parser():
     parser.set_defaults(func=get_help(parser))
 
     parser.add_argument(
-        '-H', '--host', dest='server.host',
-        default='0.0.0.0',
+        '-H', '--host', dest='bat.server.host',
         help='host ip on which the service will be made available',
     )
     parser.add_argument(
-        '-P', '--port', dest='server.port',
-        default='5000',
+        '-P', '--port', dest='bat.server.port',
         help='port on which the service will be made available'
     )
     parser.add_argument(
-        '-d', '--debug', dest='server.debug',
+        '-d', '--debug', dest='bat.server.debug',
         default=True,
         help='run web service with debug level output'
     )

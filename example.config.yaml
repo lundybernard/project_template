@@ -1,7 +1,8 @@
 
-default: example
+batconf:
+    default_env: example
 
 example:
-    remote_host:
-        api_key: example_api_key
-        url: https://api-example.host.io/
+    bat:
+        example:
+            parameter: example_value
